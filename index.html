@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      .code-container {
+        background-color: #f4f4f4;
+        padding: 20px;
+        border-left: 5px solid #0070ad;
+        font-family: "Courier New", Courier, monospace;
+        line-height: 1.4;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="code-container">
+      <pre>
+Router&gt;enable
+Router#config term
+Enter configuration commands, one per line. End with CNTL/Z.
+Router(config)#hostname s_makharadze
+s_makharadze(config)#enable secret cisco
+s_makharadze(config)#line console 0
+s_makharadze(config-line)#password cisco
+s_makharadze(config-line)#login
+s_makharadze(config-line)#line vty 0 15
+s_makharadze(config-line)#password cisco
+s_makharadze(config-line)#login
+s_makharadze(config-line)#exit
+s_makharadze(config)#banner motd #for permission to access first contact your network administrator -
+s_makharadze#
+s_makharadze(config)#exit
+s_makharadze(config)#exit
+s_makharadze#write memory
+
+s_makharadze(config)#interface f0/0
+s_makharadze(config-if)#ip address 192.150.33.1 255.255.255.0
+s_makharadze(config-if)#no shut
+s_makharadze(config-if)#exit
+
+s_makharadze(config)#ip dhcp pool MyLAN
+s_makharadze(dhcp-config)#network 192.150.33.0 255.255.255.0
+s_makharadze(dhcp-config)#default-router 192.150.33.1
+s_makharadze(dhcp-config)#dns-server 192.150.33.10
+s_makharadze(dhcp-config)#ip dhcp excluded-address 192.150.33.1 192.150.33.10
+s_makharadze(config)#exit
+s_makharadze(config)#exit
+
+
+
+Switch 1
+Switch>enable
+Switch#config term
+Switch(config)#vlan 10
+Switch(config-vlan)#name faculty
+Switch(config-vlan)#vlan 20
+Switch(config-vlan)#name students
+Switch(config-vlan)#vlan 30
+Switch(config-vlan)#name guest
+Switch(config-vlan)#vlan 99
+Switch(config-vlan)#name management
+Switch(config-vlan)#exit
+Access პორტების კონფიგურაცია
+Switch(config)#interface f0/1
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 10
+Switch(config-if)#exit
+Switch(config)#interface f 0/2
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 20
+Switch(config-if)#exit
+Trunk პორტი
+Switch(config)#interface f0/24
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport trunk allowed vlan 10,20,30,99
+Switch(config-if)#exit
+Switch(config)#exit
+
+Switch 2
+Switch>enable
+Switch#config term
+Switch(config)#vlan 10
+Switch(config-vlan)#name faculty
+Switch(config-vlan)#vlan 20
+Switch(config-vlan)#name students
+Switch(config-vlan)#vlan 30
+Switch(config-vlan)#name guest
+Switch(config-vlan)#vlan 99
+Switch(config-vlan)#name management
+Switch(config-vlan)#exit
+Access პორტების კონფიგურაცია
+Switch(config)#interface f0/1
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 10
+Switch(config-if)#exit
+Switch(config)#interface f 0/2
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 20
+Switch(config-if)#exit
+Trunk პორტი
+Switch(config)#interface f0/24
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport trunk allowed vlan 10,20,30,99
+Switch(config-if)#exit
+Switch(config)#exit
+
+show vlan brief
+show interfaces trunk
+</pre
+      >
+    </div>
+  </body>
+</html>
